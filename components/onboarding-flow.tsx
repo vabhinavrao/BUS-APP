@@ -27,26 +27,26 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
   // Handle completion when location is successfully obtained
   useEffect(() => {
     if (latitude && longitude && hasPermission) {
-      onComplete(latitude, longitude);
+      onComplete(latitude, longitude)
     }
-  }, [latitude, longitude, hasPermission, onComplete]);
+  }, [latitude, longitude, hasPermission, onComplete])
 
   // Handle error state transition
   useEffect(() => {
     if (error && step !== "error") {
       setStep("error")
     }
-  }, [error, step]);
+  }, [error, step])
 
   // If location is already available, complete onboarding immediately
   if (latitude && longitude && hasPermission) {
-    onComplete(latitude, longitude);
-    return null;
+    onComplete(latitude, longitude)
+    return null
   }
 
   // If we have an error but are still showing the location step, transition to error
   if (error && step === "location") {
-    setStep("error");
+    setStep("error")
   }
 
   return (
@@ -82,8 +82,27 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
                 <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
               </div>
               <CardTitle className="text-xl">Getting your location...</CardTitle>
-              <CardDescription>Please allow location access when prompted</CardDescription>
+              <CardDescription>
+                {loading 
+                  ? "Please allow location access when prompted by your browser" 
+                  : "Finding your precise location..."}
+              </CardDescription>
             </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-sm text-muted-foreground">
+                {loading 
+                  ? "Your browser will ask for permission to access your location. Please click 'Allow' to continue." 
+                  : "This may take a few seconds for the most accurate results."}
+              </p>
+              <Button 
+                onClick={handleTryAgain} 
+                variant="outline" 
+                className="w-full mt-4"
+                disabled={loading}
+              >
+                {loading ? "Waiting for permission..." : "Try Again"}
+              </Button>
+            </CardContent>
           </>
         )}
 
@@ -102,10 +121,14 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
               <Button onClick={handleTryAgain} className="w-full" size="lg">
                 Try Again
               </Button>
-              <p className="text-xs text-muted-foreground text-center mt-3 text-pretty">
-                Location access is required to show nearby bus stops and routes. 
-                You may need to enable location permissions in your browser settings.
-              </p>
+              <div className="mt-4 p-3 bg-muted/50 rounded-lg">
+                <h4 className="font-medium text-sm mb-2">Troubleshooting Tips:</h4>
+                <ul className="text-xs text-muted-foreground space-y-1">
+                  <li>• Check that location services are enabled on your device</li>
+                  <li>• Ensure your browser has permission to access location</li>
+                  <li>• Refresh the page and try again</li>
+                </ul>
+              </div>
             </CardContent>
           </>
         )}
