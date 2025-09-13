@@ -19,7 +19,6 @@ export function useLocation() {
     hasPermission: null,
   })
 
-  // Check if location is already available
   useEffect(() => {
     // If we already have location data, don't request again
     if (location.latitude && location.longitude && location.hasPermission) {
@@ -40,27 +39,7 @@ export function useLocation() {
     if ('permissions' in navigator) {
       navigator.permissions.query({ name: 'geolocation' as PermissionName }).then((permissionStatus) => {
         if (permissionStatus.state === 'granted') {
-          // Permission already granted, get location immediately
-          navigator.geolocation.getCurrentPosition(
-            (position) => {
-              setLocation({
-                latitude: position.coords.latitude,
-                longitude: position.coords.longitude,
-                error: null,
-                loading: false,
-                hasPermission: true,
-              })
-            },
-            (error) => {
-              // Even with permission, getting location can fail
-              handleLocationError(error)
-            },
-            {
-              enableHighAccuracy: true,
-              timeout: 10000,
-              maximumAge: 60000,
-            }
-          )
+            setLocation((prev) => ({ ...prev, hasPermission: true }))
         } else if (permissionStatus.state === 'denied') {
           // Permission denied
           setLocation((prev) => ({
