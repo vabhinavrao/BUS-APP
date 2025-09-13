@@ -19,7 +19,7 @@ export function BusEtaApp({ userLatitude, userLongitude }: BusEtaAppProps) {
   const [searchQuery, setSearchQuery] = useState("")
   const [searchResults, setSearchResults] = useState<BusStop[]>([])
   const [closestStop, setClosestStop] = useState<BusStop | null>(null)
-  const [activeView, setActiveView] = useState<"home" | "search" | "location">("home")
+  const [activeView, setActiveView] = useState<"home" | "location">("home")
   const [selectedBus, setSelectedBus] = useState<LiveBus | null>(null)
   const [selectedRoute, setSelectedRoute] = useState<string | null>(null)
   const [walkingRoute, setWalkingRoute] = useState<WalkingRoute | null>(null)

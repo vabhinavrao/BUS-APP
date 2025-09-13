@@ -18,10 +18,17 @@ export async function getRoute(
   endLon: number,
   profile: "driving" | "walking" | "cycling" = "driving",
 ): Promise<OSRMRoute | null> {
-  // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 300))
+  try {
+    // Validate coordinates
+    if (!isValidCoordinate(startLat, startLon) || !isValidCoordinate(endLat, endLon)) {
+      console.warn("Invalid coordinates provided to getRoute")
+      return null
+    }
 
-  const distance = calculateHaversineDistance(startLat, startLon, endLat, endLon)
+    // Simulate API delay
+    await new Promise((resolve) => setTimeout(resolve, 300))
+
+    const distance = calculateHaversineDistance(startLat, startLon, endLat, endLon)
 
   // Generate realistic road-following coordinates
   const coordinates = generateRoadFollowingPath(startLat, startLon, endLat, endLon, profile)
@@ -43,11 +50,28 @@ export async function getRoute(
 
   const duration = ((distance * 1000) / avgSpeed) * 3.6 // Convert to seconds
 
-  return {
-    coordinates,
-    distance: distance * 1000, // Convert to meters
-    duration,
+    return {
+      coordinates,
+      distance: distance * 1000, // Convert to meters
+      duration,
+    }
+  } catch (error) {
+    console.error("Error in getRoute:", error)
+    return null
   }
+}
+
+function isValidCoordinate(lat: number, lon: number): boolean {
+  return (
+    typeof lat === 'number' && 
+    typeof lon === 'number' && 
+    !isNaN(lat) && 
+    !isNaN(lon) && 
+    lat >= -90 && 
+    lat <= 90 && 
+    lon >= -180 && 
+    lon <= 180
+  )
 }
 
 function calculateHaversineDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -68,12 +92,13 @@ function generateRoadFollowingPath(
   endLon: number,
   profile: "driving" | "walking" | "cycling",
 ): [number, number][] {
-  const coordinates: [number, number][] = []
+  try {
+    const coordinates: [number, number][] = []
 
-  // Start point
-  coordinates.push([startLat, startLon])
+    // Start point
+    coordinates.push([startLat, startLon])
 
-  const distance = calculateHaversineDistance(startLat, startLon, endLat, endLon)
+    const distance = calculateHaversineDistance(startLat, startLon, endLat, endLon)
 
   // Number of intermediate points based on distance and profile
   let numPoints: number
@@ -113,10 +138,15 @@ function generateRoadFollowingPath(
     coordinates.push([lat, lon])
   }
 
-  // End point
-  coordinates.push([endLat, endLon])
+    // End point
+    coordinates.push([endLat, endLon])
 
-  return coordinates
+    return coordinates
+  } catch (error) {
+    console.error("Error generating road following path:", error)
+    // Return simple direct path as fallback
+    return [[startLat, startLon], [endLat, endLon]]
+  }
 }
 
 // Get route between multiple waypoints (for bus routes)
@@ -124,7 +154,16 @@ export async function getRouteWithWaypoints(
   waypoints: [number, number][],
   profile: "driving" | "walking" | "cycling" = "driving",
 ): Promise<OSRMRoute | null> {
-  if (waypoints.length < 2) return null
+  try {
+    if (waypoints.length < 2) return null
+
+    // Validate all waypoints
+    for (const [lat, lon] of waypoints) {
+      if (!isValidCoordinate(lat, lon)) {
+        console.warn("Invalid waypoint coordinates:", lat, lon)
+        return null
+      }
+    }
 
   const allCoordinates: [number, number][] = []
   let totalDistance = 0
@@ -145,9 +184,13 @@ export async function getRouteWithWaypoints(
     }
   }
 
-  return {
-    coordinates: allCoordinates,
-    distance: totalDistance,
-    duration: totalDuration,
+    return {
+      coordinates: allCoordinates,
+      distance: totalDistance,
+      duration: totalDuration,
+    }
+  } catch (error) {
+    console.error("Error in getRouteWithWaypoints:", error)
+    return null
   }
 }

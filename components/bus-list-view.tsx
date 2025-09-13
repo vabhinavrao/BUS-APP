@@ -113,18 +113,26 @@ export function BusListView({
 
   return (
     <div className="p-4 space-y-4">
-      {/* Closest Stop Info */}
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <MapPin className="w-5 h-5 text-primary" />
-            {closestStop.name}
-            <Badge variant="outline" className="ml-auto">
-              {formatDistance(calculateWalkingDistance(userLatitude, userLongitude, closestStop))} walk
-            </Badge>
-          </CardTitle>
-        </CardHeader>
-      </Card>
+      {/* Nearest Bus Stop Section */}
+      <div className="space-y-3">
+        <h3 className="font-semibold text-foreground flex items-center gap-2">
+          <MapPin className="w-4 h-4" />
+          Nearest Bus Stop
+        </h3>
+        
+        {/* Closest Stop Info */}
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <MapPin className="w-5 h-5 text-primary" />
+              {closestStop.name}
+              <Badge variant="outline" className="ml-auto">
+                {formatDistance(calculateWalkingDistance(userLatitude, userLongitude, closestStop))} walk
+              </Badge>
+            </CardTitle>
+          </CardHeader>
+        </Card>
+      </div>
 
       {/* Route Options (if destination selected) */}
       {destination && routeOptions.length > 0 && (

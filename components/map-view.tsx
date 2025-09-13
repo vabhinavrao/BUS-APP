@@ -34,8 +34,9 @@ export function MapView({
     const initMap = async () => {
       if (typeof window === "undefined" || !mapRef.current) return
 
-      // Import Leaflet dynamically
-      const L = (await import("leaflet")).default
+      try {
+        // Import Leaflet dynamically
+        const L = (await import("leaflet")).default
 
       // Import Leaflet CSS
       if (!document.querySelector('link[href*="leaflet.css"]')) {
@@ -46,12 +47,16 @@ export function MapView({
       }
 
       // Fix default markers
-      delete (L.Icon.Default.prototype as any)._getIconUrl
-      L.Icon.Default.mergeOptions({
-        iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
-        iconUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
-        shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-      })
+      try {
+        delete (L.Icon.Default.prototype as any)._getIconUrl
+        L.Icon.Default.mergeOptions({
+          iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
+          iconUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
+          shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+        })
+      } catch (error) {
+        console.warn("Could not configure Leaflet default icons:", error)
+      }
 
       // Initialize map if not already done
       if (!mapInstanceRef.current) {
@@ -265,6 +270,19 @@ export function MapView({
       } else {
         // Center on user location
         mapInstanceRef.current.setView([userLatitude, userLongitude], 15)
+      }
+      } catch (error) {
+        console.error("Error initializing map:", error)
+        // Hide loading overlay on error
+        const loadingEl = document.getElementById("map-loading")
+        if (loadingEl) {
+          loadingEl.innerHTML = `
+            <div class="text-center">
+              <p class="text-sm text-red-500">Error loading map</p>
+              <p class="text-xs text-muted-foreground">Please refresh the page</p>
+            </div>
+          `
+        }
       }
     }
 

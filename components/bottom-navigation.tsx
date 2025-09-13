@@ -1,11 +1,11 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { Home, Search, MapPin, RotateCcw } from "lucide-react"
+import { Home, MapPin, RotateCcw } from "lucide-react"
 
 interface BottomNavigationProps {
-  activeView: "home" | "search" | "location"
-  onViewChange: (view: "home" | "search" | "location") => void
+  activeView: "home" | "location"
+  onViewChange: (view: "home" | "location") => void
   onLocationRefresh: () => void
 }
 
@@ -21,16 +21,6 @@ export function BottomNavigation({ activeView, onViewChange, onLocationRefresh }
         >
           <Home className="w-5 h-5" />
           <span className="text-xs">Home</span>
-        </Button>
-
-        <Button
-          variant={activeView === "search" ? "default" : "ghost"}
-          size="sm"
-          onClick={() => onViewChange("search")}
-          className="flex-1 flex flex-col items-center gap-1 h-auto py-2"
-        >
-          <Search className="w-5 h-5" />
-          <span className="text-xs">Search</span>
         </Button>
 
         <Button
