@@ -166,6 +166,78 @@ export const mockBusStops: BusStop[] = [
     routes: ["Route19", "Route20"],
     keywords: ["somajiguda", "soma", "raj bhavan", "government"],
   },
+  {
+    id: "stop18",
+    name: "Dundigal Bus Stop",
+    latitude: 17.4850,
+    longitude: 78.4200,
+    routes: ["Route21", "Route22", "Route2"],
+    keywords: ["dundigal", "dundi", "outer ring road", "orr"],
+  },
+  {
+    id: "stop19",
+    name: "Gandimaisamma",
+    latitude: 17.4650,
+    longitude: 78.4100,
+    routes: ["Route21", "Route23", "Route5"],
+    keywords: ["gandimaisamma", "gandi", "maisamma", "temple"],
+  },
+  {
+    id: "stop20",
+    name: "Medchal Bus Stand",
+    latitude: 17.5200,
+    longitude: 78.4800,
+    routes: ["Route22", "Route24", "Route25"],
+    keywords: ["medchal", "medchal malkajgiri", "district headquarters"],
+  },
+  {
+    id: "stop21",
+    name: "Kistapur",
+    latitude: 17.5100,
+    longitude: 78.5200,
+    routes: ["Route24", "Route26", "Route3"],
+    keywords: ["kistapur", "kista", "industrial area"],
+  },
+  {
+    id: "stop22",
+    name: "Doolapally",
+    latitude: 17.4400,
+    longitude: 78.4600,
+    routes: ["Route23", "Route27", "Route1"],
+    keywords: ["doolapally", "doola", "pally", "residential"],
+  },
+  {
+    id: "stop23",
+    name: "Rayalapur",
+    latitude: 17.4900,
+    longitude: 78.4500,
+    routes: ["Route25", "Route28", "Route2"],
+    keywords: ["rayalapur", "rayal", "outer ring road"],
+  },
+  {
+    id: "stop24",
+    name: "Nagulur",
+    latitude: 17.4700,
+    longitude: 78.4000,
+    routes: ["Route26", "Route29", "Route21"],
+    keywords: ["nagulur", "nagul", "village"],
+  },
+  {
+    id: "stop25",
+    name: "Kompally Bus Stop",
+    latitude: 17.5400,
+    longitude: 78.4900,
+    routes: ["Route27", "Route30", "Route24"],
+    keywords: ["kompally", "komp", "residential area"],
+  },
+  {
+    id: "stop26",
+    name: "Quthbullapur",
+    latitude: 17.5150,
+    longitude: 78.4600,
+    routes: ["Route28", "Route3", "Route22"],
+    keywords: ["quthbullapur", "quthb", "municipality", "industrial"],
+  },
 ];
 
 // Mock bus routes in a city
@@ -310,6 +382,76 @@ export const mockBusRoutes: BusRoute[] = [
     stops: ["stop12", "stop17"],
     isActive: true,
   },
+  {
+    id: "Route21",
+    name: "Dundigal - Gandimaisamma",
+    color: "#dc2626",
+    stops: ["stop18", "stop24", "stop19"],
+    isActive: true,
+  },
+  {
+    id: "Route22",
+    name: "Medchal - Dundigal",
+    color: "#2563eb",
+    stops: ["stop20", "stop26", "stop23", "stop18"],
+    isActive: true,
+  },
+  {
+    id: "Route23",
+    name: "Gandimaisamma - Doolapally",
+    color: "#16a34a",
+    stops: ["stop19", "stop22"],
+    isActive: true,
+  },
+  {
+    id: "Route24",
+    name: "Medchal - Kistapur",
+    color: "#ca8a04",
+    stops: ["stop20", "stop25", "stop21"],
+    isActive: true,
+  },
+  {
+    id: "Route25",
+    name: "Rayalapur - Medchal",
+    color: "#7c3aed",
+    stops: ["stop23", "stop26", "stop20"],
+    isActive: true,
+  },
+  {
+    id: "Route26",
+    name: "Kistapur - Nagulur",
+    color: "#ea580c",
+    stops: ["stop21", "stop24"],
+    isActive: true,
+  },
+  {
+    id: "Route27",
+    name: "Kompally - Doolapally",
+    color: "#0891b2",
+    stops: ["stop25", "stop26", "stop22"],
+    isActive: true,
+  },
+  {
+    id: "Route28",
+    name: "Quthbullapur - Rayalapur",
+    color: "#65a30d",
+    stops: ["stop26", "stop23"],
+    isActive: true,
+  },
+  {
+    id: "Route29",
+    name: "Nagulur Express",
+    color: "#db2777",
+    stops: ["stop24", "stop19", "stop18"],
+    isActive: true,
+  },
+  {
+    id: "Route30",
+    name: "Kompally Circular",
+    color: "#4338ca",
+    stops: ["stop25", "stop20", "stop21", "stop25"],
+    isActive: true,
+  },
 ];
 
 // Mock live bus locations
@@ -324,6 +466,12 @@ export const mockLiveBuses: LiveBus[] = [
   { id: "bus8", routeId: "Route8", latitude: 17.46, longitude: 78.42, heading: 0, speed: 33, nextStopId: "stop6", eta: 9 },
   { id: "bus9", routeId: "Route9", latitude: 17.47, longitude: 78.39, heading: 180, speed: 28, nextStopId: "stop12", eta: 7 },
   { id: "bus10", routeId: "Route10", latitude: 17.41, longitude: 78.4, heading: 90, speed: 42, nextStopId: "stop8", eta: 11 },
+  { id: "bus11", routeId: "Route21", latitude: 17.475, longitude: 78.415, heading: 180, speed: 35, nextStopId: "stop19", eta: 8 },
+  { id: "bus12", routeId: "Route22", latitude: 17.505, longitude: 78.470, heading: 270, speed: 40, nextStopId: "stop18", eta: 12 },
+  { id: "bus13", routeId: "Route23", latitude: 17.452, longitude: 78.435, heading: 90, speed: 28, nextStopId: "stop22", eta: 6 },
+  { id: "bus14", routeId: "Route24", latitude: 17.525, longitude: 78.500, heading: 0, speed: 32, nextStopId: "stop21", eta: 9 },
+  { id: "bus15", routeId: "Route25", latitude: 17.500, longitude: 78.460, heading: 180, speed: 38, nextStopId: "stop20", eta: 5 },
+  { id: "bus16", routeId: "Route27", latitude: 17.530, longitude: 78.475, heading: 270, speed: 30, nextStopId: "stop22", eta: 14 },
 ];
 
 // Function to calculate distance between two coordinates (Haversine formula)
@@ -356,6 +504,20 @@ export function findClosestBusStop(userLat: number, userLon: number): BusStop | 
   return closest
 }
 
+// Find nearby bus stops within a certain radius (in km)
+export function findNearbyBusStops(userLat: number, userLon: number, radiusKm: number = 5): BusStop[] {
+  if (mockBusStops.length === 0) return []
+
+  return mockBusStops
+    .map(stop => ({
+      ...stop,
+      distance: calculateDistance(userLat, userLon, stop.latitude, stop.longitude)
+    }))
+    .filter(stop => stop.distance <= radiusKm)
+    .sort((a, b) => a.distance - b.distance)
+    .slice(0, 10) // Limit to 10 nearest stops
+}
+
 // Get buses for a specific route
 export function getBusesForRoute(routeId: string): LiveBus[] {
   return mockLiveBuses.filter((bus) => bus.routeId === routeId)
@@ -365,19 +527,30 @@ export function searchDestinations(query: string, userLat?: number, userLon?: nu
   if (!query.trim() || query.trim().length < 1) return []
 
   const searchTerm = query.toLowerCase().trim()
+  console.log("[v0] Searching for:", searchTerm)
 
   const results = mockBusStops
     .filter((stop) => {
       const nameMatch = stop.name.toLowerCase().includes(searchTerm)
       const keywordMatch = stop.keywords?.some((keyword) => keyword.toLowerCase().includes(searchTerm)) || false
-      return nameMatch || keywordMatch
+      const match = nameMatch || keywordMatch
+      if (match) {
+        console.log("[v0] Match found:", stop.name, "nameMatch:", nameMatch, "keywordMatch:", keywordMatch)
+      }
+      return match
     })
     .map(stop => {
       const distance = userLat && userLon ? calculateDistance(userLat, userLon, stop.latitude, stop.longitude) : 0
       return { ...stop, distance }
     })
     .sort((a, b) => {
-      // Prioritize stops with more routes
+      // Prioritize exact name matches first
+      const aExactMatch = a.name.toLowerCase().startsWith(searchTerm)
+      const bExactMatch = b.name.toLowerCase().startsWith(searchTerm)
+      if (aExactMatch && !bExactMatch) return -1
+      if (!aExactMatch && bExactMatch) return 1
+      
+      // Then prioritize stops with more routes
       const routeDiff = b.routes.length - a.routes.length;
       if (routeDiff !== 0) {
         return routeDiff;
@@ -387,6 +560,7 @@ export function searchDestinations(query: string, userLat?: number, userLon?: nu
     })
     .slice(0, 10)
 
+  console.log("[v0] Search results:", results.length, results.map(r => r.name))
   return results
 }
 

@@ -129,10 +129,10 @@ export function MapView({
           })
         } else {
           stopIcon = L.divIcon({
-            html: `<div class="w-4 h-4 bg-gray-400 border border-white rounded-full shadow"></div>`,
+            html: `<div class="w-5 h-5 bg-gray-500 border-2 border-white rounded-full shadow-md"></div>`,
             className: "custom-div-icon",
-            iconSize: [16, 16],
-            iconAnchor: [8, 8],
+            iconSize: [20, 20],
+            iconAnchor: [10, 10],
           })
         }
 
@@ -268,8 +268,8 @@ export function MapView({
         ])
         mapInstanceRef.current.fitBounds(group.getBounds().pad(0.1))
       } else {
-        // Center on user location
-        mapInstanceRef.current.setView([userLatitude, userLongitude], 15)
+        // Show a wider area to display more bus stops
+        mapInstanceRef.current.setView([userLatitude, userLongitude], 13) // Reduced zoom to show more area
       }
       } catch (error) {
         console.error("Error initializing map:", error)

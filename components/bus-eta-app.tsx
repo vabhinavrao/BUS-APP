@@ -38,6 +38,7 @@ export function BusEtaApp({ userLatitude, userLongitude }: BusEtaAppProps) {
   }, [userLatitude, userLongitude])
 
   useEffect(() => {
+    console.log("[v0] Search query changed:", searchQuery, "Length:", searchQuery.trim().length)
     if (searchQuery.trim().length >= 1) {
       const results = searchDestinations(searchQuery, userLatitude, userLongitude)
       setSearchResults(results)
@@ -137,7 +138,7 @@ export function BusEtaApp({ userLatitude, userLongitude }: BusEtaAppProps) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header with Search */}
-      <div className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+      <div className="sticky top-0 z-[1000] bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
         <div className="p-4">
           <SearchBar
             value={searchQuery}
@@ -281,46 +282,90 @@ export function BusEtaApp({ userLatitude, userLongitude }: BusEtaAppProps) {
 
       {/* Main Content */}
       <div className="flex-1 relative">
-        {/* Map View */}
-        <div className="h-[50vh] relative">
-          <MapView
-            userLatitude={userLatitude}
-            userLongitude={userLongitude}
-            destination={destination}
-            closestStop={closestStop}
-            selectedBus={selectedBus}
-            selectedRoute={selectedRoute}
-            walkingRoute={walkingRoute}
-          />
-        </div>
+        {activeView === "location" ? (
+          /* Location View - Full screen map with just user location and nearest bus stop */
+          <>
+            <div className="h-full relative">
+              <MapView
+                userLatitude={userLatitude}
+                userLongitude={userLongitude}
+                destination={null}
+                closestStop={closestStop}
+                selectedBus={null}
+                selectedRoute={null}
+                walkingRoute={null}
+              />
+            </div>
+            
+            {/* Nearest Bus Stop Card - Floating at bottom */}
+            {closestStop && (
+              <div className="absolute bottom-4 left-4 right-4 z-10">
+                <div className="bg-card/95 backdrop-blur border border-border rounded-lg shadow-lg p-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-3 h-3 bg-cyan-500 rounded-full"></div>
+                    <div className="flex-1">
+                      <h3 className="font-medium text-foreground">Nearest Bus Stop</h3>
+                      <p className="text-sm text-muted-foreground">{closestStop.name}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {((Math.sqrt(
+                          Math.pow(closestStop.latitude - userLatitude, 2) + 
+                          Math.pow(closestStop.longitude - userLongitude, 2)
+                        ) * 111000)).toFixed(0)}m walk
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs text-muted-foreground">{closestStop.routes.length} routes</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          /* Home View - Split view with map and bus list */
+          <>
+            {/* Map View */}
+            <div className="h-[50vh] relative">
+              <MapView
+                userLatitude={userLatitude}
+                userLongitude={userLongitude}
+                destination={destination}
+                closestStop={closestStop}
+                selectedBus={selectedBus}
+                selectedRoute={selectedRoute}
+                walkingRoute={walkingRoute}
+              />
+            </div>
 
-        {/* Best Bus Card - Floating over map */}
-        {destination && closestStop && (
-          <div className="absolute top-4 left-4 right-4 z-10">
-            <BestBusCard
-              from={closestStop}
-              to={destination}
-              userLatitude={userLatitude}
-              userLongitude={userLongitude}
-              bestRoute={bestRoute}
-              walkingRoute={walkingRoute}
-            />
-          </div>
+            {/* Best Bus Card - Floating over map */}
+            {destination && closestStop && (
+              <div className="absolute top-4 left-4 right-4 z-10">
+                <BestBusCard
+                  from={closestStop}
+                  to={destination}
+                  userLatitude={userLatitude}
+                  userLongitude={userLongitude}
+                  bestRoute={bestRoute}
+                  walkingRoute={walkingRoute}
+                />
+              </div>
+            )}
+
+            {/* Bus List View */}
+            <div className="h-[50vh] overflow-y-auto bg-card">
+              <BusListView
+                closestStop={closestStop}
+                destination={destination}
+                userLatitude={userLatitude}
+                userLongitude={userLongitude}
+                onBusSelect={handleBusSelect}
+                onRouteSelect={handleRouteSelect}
+                selectedBus={selectedBus}
+                selectedRoute={selectedRoute}
+              />
+            </div>
+          </>
         )}
-
-        {/* Bus List View */}
-        <div className="h-[50vh] overflow-y-auto bg-card">
-          <BusListView
-            closestStop={closestStop}
-            destination={destination}
-            userLatitude={userLatitude}
-            userLongitude={userLongitude}
-            onBusSelect={handleBusSelect}
-            onRouteSelect={handleRouteSelect}
-            selectedBus={selectedBus}
-            selectedRoute={selectedRoute}
-          />
-        </div>
       </div>
 
       {/* Bottom Navigation */}

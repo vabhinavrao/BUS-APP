@@ -41,7 +41,9 @@ export function SearchBar({ value, onChange, onDestinationSelect, searchResults,
   }, [searchResults, value])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onChange(e.target.value)
+    const newValue = e.target.value
+    console.log("[v0] SearchBar - Input changed:", newValue)
+    onChange(newValue)
   }
 
   const handleResultSelect = (stop: BusStop) => {
@@ -56,7 +58,7 @@ export function SearchBar({ value, onChange, onDestinationSelect, searchResults,
   }
 
   return (
-    <div ref={containerRef} className="relative w-full">
+    <div ref={containerRef} className="relative w-full z-[101]">
       <div className="relative">
         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
@@ -67,8 +69,10 @@ export function SearchBar({ value, onChange, onDestinationSelect, searchResults,
           placeholder={placeholder || "Search destinations..."}
           className="pl-10 pr-10 h-12 text-base bg-input border-border focus:ring-2 focus:ring-primary/20 focus:border-primary"
           onFocus={() => {
-            console.log("[v0] SearchBar - Input focused, results:", searchResults.length)
-            if (searchResults.length > 0) setIsOpen(true)
+            console.log("[v0] SearchBar - Input focused, results:", searchResults.length, "value:", value)
+            if (searchResults.length > 0 && value.trim().length > 0) {
+              setIsOpen(true)
+            }
           }}
         />
         {value && (
@@ -82,10 +86,12 @@ export function SearchBar({ value, onChange, onDestinationSelect, searchResults,
           </Button>
         )}
       </div>
+      
+
 
       {isOpen && searchResults.length > 0 && (
-        <Card className="absolute top-full left-0 right-0 mt-1 z-[9999] max-h-60 overflow-y-auto shadow-xl border-2 border-primary/20 bg-background">
-          <div className="p-1">
+        <Card className="absolute top-full left-0 right-0 mt-1 z-[99999] max-h-60 overflow-y-auto shadow-xl border border-border bg-card" style={{ zIndex: 99999 }}>
+          <div className="p-2">
             {searchResults.map((stop, index) => {
               console.log("[v0] Rendering search result:", index, stop.name)
               // Get route details for display
@@ -95,26 +101,26 @@ export function SearchBar({ value, onChange, onDestinationSelect, searchResults,
                 <button
                   key={stop.id}
                   onClick={() => handleResultSelect(stop)}
-                  className="w-full text-left p-3 hover:bg-primary/10 rounded-md transition-colors flex items-start gap-3 border-b border-border/50 last:border-b-0"
+                  className="w-full text-left p-3 hover:bg-accent hover:text-accent-foreground rounded-md transition-colors flex items-start gap-3 border-b border-border/30 last:border-b-0"
                 >
-                  <div className="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                     <MapPin className="w-4 h-4 text-primary" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-foreground truncate">{stop.name}</p>
+                    <p className="font-medium text-foreground truncate text-sm">{stop.name}</p>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {routeDetails.map(route => (
                         <span 
                           key={route.id} 
-                          className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs"
+                          className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium"
                           style={{ backgroundColor: `${route.color}20`, color: route.color }}
                         >
                           <Bus className="w-2.5 h-2.5 mr-0.5" />
-                          {route.name.split(' ')[0]} {/* Show just the first word of route name */}
+                          {route.name.split(' ')[0]}
                         </span>
                       ))}
                       {stop.routes.length > 3 && (
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-muted text-muted-foreground">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-muted text-muted-foreground font-medium">
                           +{stop.routes.length - 3} more
                         </span>
                       )}
@@ -128,11 +134,11 @@ export function SearchBar({ value, onChange, onDestinationSelect, searchResults,
       )}
 
       {isOpen && searchResults.length === 0 && value.trim().length > 0 && (
-        <Card className="absolute top-full left-0 right-0 mt-1 z-[9999] shadow-xl border-2 border-muted bg-background">
+        <Card className="absolute top-full left-0 right-0 mt-1 z-[99999] shadow-xl border border-border bg-card" style={{ zIndex: 99999 }}>
           <div className="p-4 text-center text-muted-foreground">
             <MapPin className="w-8 h-8 mx-auto mb-2 opacity-50" />
-            <p>No destinations found for "{value}"</p>
-            <p className="text-sm">Try searching for locations like Secunderabad, Jeedimetla, etc.</p>
+            <p className="text-sm font-medium">No destinations found for "{value}"</p>
+            <p className="text-xs mt-1">Try searching for locations like Secunderabad, Jeedimetla, etc.</p>
           </div>
         </Card>
       )}

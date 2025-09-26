@@ -14,6 +14,7 @@ import {
   type RouteOption,
 } from "@/lib/route-calculator"
 import type { BusStop, LiveBus } from "@/lib/mock-data"
+import { findNearbyBusStops, mockBusRoutes } from "@/lib/mock-data"
 
 interface BusListViewProps {
   closestStop: BusStop | null
@@ -38,11 +39,16 @@ export function BusListView({
 }: BusListViewProps) {
   const [busesAtStop, setBusesAtStop] = useState<BusAtStop[]>([])
   const [routeOptions, setRouteOptions] = useState<RouteOption[]>([])
+  const [nearbyStops, setNearbyStops] = useState<(BusStop & { distance: number })[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const loadBusData = async () => {
       setLoading(true)
+
+      // Get nearby bus stops
+      const nearby = findNearbyBusStops(userLatitude, userLongitude, 8) // 8km radius
+      setNearbyStops(nearby)
 
       if (closestStop) {
         // Get buses at the closest stop
@@ -264,6 +270,74 @@ export function BusListView({
           </div>
         )}
       </div>
+
+      {/* Nearby Bus Stops */}
+      {nearbyStops.length > 1 && (
+        <div className="space-y-3">
+          <h3 className="font-semibold text-foreground flex items-center gap-2">
+            <MapPin className="w-4 h-4" />
+            All Nearby Bus Stops
+          </h3>
+          <div className="space-y-2">
+            {nearbyStops.map((stop) => (
+              <Card
+                key={stop.id}
+                className={`cursor-pointer transition-all hover:shadow-md ${
+                  closestStop?.id === stop.id ? "ring-2 ring-primary/30 bg-primary/5" : ""
+                }`}
+              >
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-3">
+                    <div className={`w-4 h-4 rounded-full flex-shrink-0 ${
+                      closestStop?.id === stop.id ? "bg-primary" : "bg-muted-foreground"
+                    }`} />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <span className="font-medium text-foreground">{stop.name}</span>
+                          {closestStop?.id === stop.id && (
+                            <Badge variant="secondary" className="ml-2 bg-primary/10 text-primary border-primary/20">
+                              Closest
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="text-right">
+                          <div className="text-sm font-medium text-foreground">
+                            {formatDistance(stop.distance)} walk
+                          </div>
+                          <div className="text-xs text-muted-foreground">
+                            {Math.ceil(stop.distance * 12)} min
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {stop.routes.slice(0, 3).map(routeId => {
+                          // Find route details for color
+                          const route = mockBusRoutes.find(r => r.id === routeId)
+                          return route ? (
+                            <span 
+                              key={route.id} 
+                              className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs"
+                              style={{ backgroundColor: `${route.color}20`, color: route.color }}
+                            >
+                              {route.name.split(' ')[0]}
+                            </span>
+                          ) : null
+                        })}
+                        {stop.routes.length > 3 && (
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-muted text-muted-foreground">
+                            +{stop.routes.length - 3}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Empty State for No Destination */}
       {!destination && (
